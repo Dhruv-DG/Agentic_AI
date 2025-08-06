@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Energy Assistant ⚡</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header Section -->
+        <header class="header">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-bolt"></i>
+                    <h1>Smart Energy Assistant</h1>
+                </div>
+                <p class="tagline">AI-powered energy optimization for a sustainable future</p>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="container">
+                <!-- Input Section -->
+                <section class="input-section">
+                    <div class="input-card">
+                        <div class="card-header">
+                            <i class="fas fa-lightbulb"></i>
+                            <h2>How can I help you save energy?</h2>
+                        </div>
+                        <form method="post" class="energy-form" id="energyForm">
+                            <div class="form-group">
+                                <label for="problem">Describe your energy concern:</label>
+                                <textarea 
+                                    id="problem" 
+                                    name="problem" 
+                                    placeholder="e.g., My electricity bill is too high, I want to reduce my energy consumption, I'm looking for energy-efficient appliances..."
+                                    required
+                                    rows="4"
+                                ></textarea>
+                            </div>
+                            <button type="submit" class="submit-btn" id="submitBtn">
+                                <span class="btn-text">
+                                    <i class="fas fa-magic"></i>
+                                    Get AI Advice
+                                </span>
+                                <span class="btn-loading" style="display: none;">
+                                    <i class="fas fa-spinner fa-spin"></i>
+                                    Analyzing...
+                                </span>
+                            </button>
+                        </form>
+                    </div>
+                </section>
+
+                <!-- Response Section -->
+                {% if response %}
+                <section class="response-section">
+                    <div class="response-card">
+                        <div class="response-header">
+                            {% if category %}
+                            <div class="category-badge category-{{ category }}">
+                                <i class="fas fa-tag"></i>
+                                {{ category.capitalize() }}
+                            </div>
+                            {% endif %}
+                            <div class="response-title">
+                                <i class="fas fa-robot"></i>
+                                <h3>AI Energy Advisor</h3>
+                            </div>
+                        </div>
+                        <div class="response-content">
+                            {{ response | safe }}
+                        </div>
+                        <div class="response-footer">
+                            <button class="new-query-btn" onclick="resetForm()">
+                                <i class="fas fa-plus"></i>
+                                Ask Another Question
+                            </button>
+                        </div>
+                    </div>
+                </section>
+                {% endif %}
+
+                <!-- Features Section -->
+                <section class="features-section">
+                    <h3>What I can help you with:</h3>
+                    <div class="features-grid">
+                        <div class="feature-card">
+                            <div class="feature-icon">
+                                <i class="fas fa-chart-line"></i>
+                            </div>
+                            <h4>Energy Optimization</h4>
+                            <p>Get personalized tips to reduce your energy consumption and lower your bills.</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon">
+                                <i class="fas fa-plug"></i>
+                            </div>
+                            <h4>Efficient Appliances</h4>
+                            <p>Discover energy-saving appliances and smart home solutions.</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon">
+                                <i class="fas fa-solar-panel"></i>
+                            </div>
+                            <h4>Renewable Energy</h4>
+                            <p>Explore solar, wind, and other renewable energy options for your home.</p>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>&copy; 2024 Smart Energy Assistant. Powered by AI for a greener future.</p>
+        </footer>
+    </div>
+
+    <script>
+        // Form submission with loading state
+        document.getElementById('energyForm').addEventListener('submit', function(e) {
+            const submitBtn = document.getElementById('submitBtn');
+            const btnText = submitBtn.querySelector('.btn-text');
+            const btnLoading = submitBtn.querySelector('.btn-loading');
+            
+            btnText.style.display = 'none';
+            btnLoading.style.display = 'inline-flex';
+            submitBtn.disabled = true;
+        });
+
+        // Reset form function
+        function resetForm() {
+            document.getElementById('energyForm').reset();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Auto-resize textarea
+        const textarea = document.getElementById('problem');
+        textarea.addEventListener('input', function() {
+            this.style.height = 'auto';
+            this.style.height = Math.min(this.scrollHeight, 200) + 'px';
+        });
+    </script>
+</body>
+</html>
